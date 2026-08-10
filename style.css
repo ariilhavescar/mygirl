@@ -1,0 +1,225 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff5f9e,#ff80ab,#ffb6c1,#ffc1cc);
+background-size:400% 400%;
+animation:bg 12s infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+text-align:center;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 40px rgba(0,0,0,.2);
+color:white;
+max-width:700px;
+width:90%;
+z-index:5;
+}
+
+.photo{
+width:180px;
+height:180px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid white;
+margin-bottom:20px;
+}
+
+h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+#typing{
+font-size:22px;
+height:60px;
+margin-bottom:25px;
+}
+
+.timer{
+margin:20px 0;
+font-size:24px;
+}
+
+#time{
+font-size:30px;
+font-weight:bold;
+margin-top:10px;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:white;
+color:#ff3d7a;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#loveMessage{
+display:none;
+margin-top:30px;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.heart{
+position:absolute;
+color:white;
+font-size:25px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+/* ========================= */
+/* 📱 Адаптация под телефоны */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+    body{
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+}
+
+    .container,
+    .glass{
+        width: 92%;
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    h1{
+        font-size: 32px;
+    }
+
+    h2{
+        font-size: 24px;
+    }
+
+    p{
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .photo{
+        width: 180px;
+        height: 180px;
+    }
+
+    #timer{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+        font-size:18px;
+    }
+
+    button{
+        width:100%;
+        font-size:18px;
+        margin:10px 0;
+    }
+
+    .gallery{
+        display:grid;
+        grid-template-columns:1fr;
+        gap:15px;
+    }
+
+    .gallery img{
+        width:100%;
+        height:auto;
+    }
+
+    footer{
+        font-size:14px;
+    }
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Чтобы контент не упирался в нижнюю часть экрана */
+.container {
+    min-height: auto;
+    margin: 30px auto;
+    padding-bottom: 50px;
+}
+
+/* На телефоне */
+@media (max-width: 768px) {
+
+    body {
+        min-height: 100vh;
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .container {
+        width: 92%;
+        margin: 20px auto 50px;
+        padding: 25px 18px 50px;
+    }
+
+    #loveMessage {
+        padding-bottom: 30px;
+    }
+}
